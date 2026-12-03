@@ -12,3 +12,4 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 function timerStart(){let n=90;let el=document.getElementById('timer');el.textContent=n+' Sekunden';let id=setInterval(()=>{n--;if(!document.body.contains(el)){clearInterval(id);return}el.textContent=n+' Sekunden';if(n<=0){clearInterval(id);speak('Pause vorbei. Weiter geht es.')}},1000)}
 function exportData(){let blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Trainingsdaten-V1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 render()</script></html>
+<!-- neustart -->
